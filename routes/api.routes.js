@@ -8,4 +8,8 @@ router.get('/info', (req, res) => {
     apiController.getInfo(req, res);
 });
 
+router.get('/gpu', (req, res) => {
+    apiController.getGpu(req, res);
+});
+
 module.exports = router;
