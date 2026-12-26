@@ -2,14 +2,10 @@
 const express = require('express');
 const router = express.Router();
 
-const apiController = require('../controllers/api.controllers');
+const infoController = require('../controllers/info.controller');
+const gpuController = require('../controllers/gpu.controller');
 
-router.get('/info', (req, res) => {
-    apiController.getInfo(req, res);
-});
-
-router.get('/gpu', (req, res) => {
-    apiController.getGpu(req, res);
-});
+router.get('/info', infoController.getInfo);
+router.get('/gpu', gpuController.getGpu);
 
 module.exports = router;
