@@ -23,7 +23,7 @@ class DepController {
                 return {
                     installed: true,
                     executable,
-                    version: version.split('\n')[0]
+                    version: version.split('\n')[0] || 'Versão não informada'
                 };
 
             } catch (error) {
@@ -57,20 +57,39 @@ class DepController {
 
                 npm: await this.checkDependency([
                     'npm'
+                ]),
+
+                llama_server: await this.checkDependency([
+                    'llama-server'
+                ]),
+
+                huggingface_cli: await this.checkDependency([
+                    'hf',
+                    'huggingface-cli'
+                ]),
+
+                huggingface_hub: await this.checkDependency([
+                    'python3',
+                    'python'
+                ], [
+                    '-c',
+                    'import huggingface_hub; print(huggingface_hub.__version__)'
                 ])
             };
 
             const installed = Object.values(dependencies)
                 .filter(dep => dep.installed).length;
 
+            const total = Object.keys(dependencies).length;
+
             return res.status(200).json({
                 status: 'success',
                 timestamp: new Date().toISOString(),
 
                 summary: {
-                    total: Object.keys(dependencies).length,
+                    total,
                     installed,
-                    missing: Object.keys(dependencies).length - installed
+                    missing: total - installed
                 },
 
                 dependencies
